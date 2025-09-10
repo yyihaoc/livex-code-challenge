@@ -49,10 +49,37 @@ Built with **Python**, **LangChain** function calling, and a **Streamlit** web U
 
 ## ⚙️ Setup
 
-1) **Clone & create venv**
 ```bash
+# 1. Clone the repository
 git clone <your-repo-url>
-cd calcom-chatbot
+cd livex-code-challenge
+
+# 2. Create and activate a virtual environment
+# macOS / Linux
 python3 -m venv venv
-source venv/bin/activate   # macOS/Linux
-# venv\Scripts\activate    # Windows
+source venv/bin/activate
+
+# Windows (PowerShell)
+python -m venv venv
+venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Set up environment variables
+# Copy the example file
+cp .env.example .env   # (Windows: copy .env.example .env)
+
+# Edit .env and fill in your keys
+# OPENAI_API_KEY=sk-xxxx
+# CAL_API_KEY=cal_xxxx
+# CAL_EVENT_TYPE_ID_15=xxxxxxx
+# CAL_EVENT_TYPE_ID_30=xxxxxxx
+
+# 5. Run the chatbot
+# CLI mode
+python main.py
+
+# Web UI (Streamlit)
+streamlit run app.py
+# → Open http://localhost:8501 in your browser

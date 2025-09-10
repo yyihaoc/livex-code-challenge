@@ -57,24 +57,52 @@ def chat_once(user_text: str):
             missing = [k for k in ["name", "email", "timezone", "start_time", "reason"] if not args.get(k)]
             if missing:
                 follow = f"I’m missing your {missing[0].replace('_',' ')}. Could you share it?"
+                messages.append(
+                    ToolMessage(
+                        content=json.dumps({"error": "validation", "missing": missing}, ensure_ascii=False),
+                        name=tool_name,
+                        tool_call_id=call_id,
+                    )
+                )
                 messages.append(AIMessage(content=follow))
                 return {"type": "ask", "text": follow}
         if tool_name == "list-bookings-tool":
             missing = [k for k in ["email"] if not args.get(k)]
             if missing:
                 follow = f"I’m missing your {missing[0].replace('_',' ')}. Could you share it?"
+                messages.append(
+                    ToolMessage(
+                        content=json.dumps({"error": "validation", "missing": missing}, ensure_ascii=False),
+                        name=tool_name,
+                        tool_call_id=call_id,
+                    )
+                )
                 messages.append(AIMessage(content=follow))
                 return {"type": "ask", "text": follow}
         if tool_name == "cancel-bookings-tool":
             missing = [k for k in ["email", "start_time"] if not args.get(k)]
             if missing:
                 follow = f"I’m missing your {missing[0].replace('_',' ')}. Could you share it?"
+                messages.append(
+                    ToolMessage(
+                        content=json.dumps({"error": "validation", "missing": missing}, ensure_ascii=False),
+                        name=tool_name,
+                        tool_call_id=call_id,
+                    )
+                )
                 messages.append(AIMessage(content=follow))
                 return {"type": "ask", "text": follow}
         if tool_name == "reschedule-bookings-tool":
             missing = [k for k in ["email", "new_start_time", "old_start_time"] if not args.get(k)]
             if missing:
                 follow = f"I’m missing your {missing[0].replace('_',' ')}. Could you share it?"
+                messages.append(
+                    ToolMessage(
+                        content=json.dumps({"error": "validation", "missing": missing}, ensure_ascii=False),
+                        name=tool_name,
+                        tool_call_id=call_id,
+                    )
+                )
                 messages.append(AIMessage(content=follow))
                 return {"type": "ask", "text": follow}
 

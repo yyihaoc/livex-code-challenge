@@ -2,7 +2,12 @@ import requests
 import os
 from langchain_core.tools import tool
 from schema import BookInput, ListInput, CancelInput, RescheduleInput
-from typing import Optional
+from dotenv import load_dotenv
+
+load_dotenv()
+
+eventType_15 = int(os.getenv("CAL_EVENT_TYPE_ID_15"))
+eventType_30 = int(os.getenv("CAL_EVENT_TYPE_ID_30"))
 
 @tool("add-bookings-tool", args_schema=BookInput, return_direct=True)
 def add_bookings(name: str, email: str, timezone: str, start_time: str, reason: str, duration: int) -> dict:
@@ -10,9 +15,9 @@ def add_bookings(name: str, email: str, timezone: str, start_time: str, reason: 
     url = "https://api.cal.com/v2/bookings"
 
     if duration == 30:
-        eventTypeID = 3289504
+        eventTypeID = eventType_30
     elif duration == 15:
-        eventTypeID = 3289502
+        eventTypeID = eventType_15
 
     payload = {
         "attendee": {
